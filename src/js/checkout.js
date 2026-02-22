@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         alert("Order submitted successfully! Order ID: " + (response.orderId || "N/A"));
         
         // Redirect to home page
-        window.location.href = "/index.html";
+       window.location.href = "checkedout.html";
       } catch (error) {
         // Handle error
         alert("There was an error processing your order. Please try again.");
