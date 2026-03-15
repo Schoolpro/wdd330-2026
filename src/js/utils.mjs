@@ -78,3 +78,26 @@ export async function loadHeaderFooter() {
   renderWithTemplate(headerHTML, headerEl);
   renderWithTemplate(footerHTML, footerEl);
 }
+
+export function alertMessage(message, scroll = true) {
+  const alert = document.createElement("div");
+  alert.classList.add("alert");
+
+  alert.innerHTML = `
+    <p>${message}</p>
+    <span class="close-alert">X</span>
+  `;
+
+  const main = document.querySelector("main");
+  main.prepend(alert);
+
+  alert.addEventListener("click", function (e) {
+    if (e.target.innerText === "X") {
+      main.removeChild(this);
+    }
+  });
+
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}

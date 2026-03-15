@@ -1,14 +1,13 @@
-function convertToJson(res) {
+async function convertToJson(res) {
+  const jsonResponse = await res.json();
+
   if (res.ok) {
-    return res.json();
+    return jsonResponse;
   } else {
-    // Get error details from server
-    return res.text().then(text => {
-      console.error('Server response:', text);
-      throw new Error(`Bad Response (${res.status}): ${text}`);
-    });
+    throw { name: "servicesError", message: jsonResponse };
   }
 }
+
 
 
 export function getProductsByCategory(category = "tents") {

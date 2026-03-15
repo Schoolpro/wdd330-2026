@@ -1,5 +1,6 @@
 import { checkout as checkoutService } from "./externalServices.mjs";
-import { getLocalStorage, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, alertMessage } from "./utils.mjs";
+
 
 // takes a form element and returns an object where the key is the "name" of the form input.
 function formDataToJSON(formElement) {
@@ -83,41 +84,58 @@ const checkoutProcess = {
     }
   },
 
-  async checkout(form) {
-    const formData = formDataToJSON(form);
+ async checkout(form) {
+  const formData = formDataToJSON(form);
 
-    const orderData = {
-      orderDate: new Date().toISOString(),
-      fname: formData.fname,
-      lname: formData.lname,
-      street: formData.street,
-      city: formData.city,
-      state: formData.state,
-      zip: formData.zip,
-      cardNumber: formData.cardNumber,
-      expiration: formData.expiration,
-      code: formData.code,
-      items: packageItems(this.list),
-      orderTotal: this.orderTotal.toFixed(2), // string
-      shipping: this.shipping, // number
-      tax: this.tax.toFixed(2), // string
-    };
+  const orderData = {
+    orderDate: new Date().toISOString(),
+    fname: formData.fname,
+    lname: formData.lname,
+    street: formData.street,
+    city: formData.city,
+    state: formData.state,
+    zip: formData.zip,
+    cardNumber: formData.cardNumber,
+    expiration: formData.expiration,
+    code: formData.code,
+    items: packageItems(this.list),
+    orderTotal: this.orderTotal.toFixed(2),
+    shipping: this.shipping,
+    tax: this.tax.toFixed(2),
+  };
 
-    console.log("Order data:", orderData);
+  console.log("Order data:", orderData);
 
-    try {
-      const response = await checkoutService(orderData);
-      console.log("Order response:", response);
+  try {
+    const response = await checkoutService(orderData);
+    console.log("Order response:", response);
 
-      // Clear the cart after successful order
-      setLocalStorage(this.key, []);
+    // clear cart
+    setLocalStorage(this.key, []);
 
-      return response;
-    } catch (error) {
-      console.error("Checkout error:", error);
-      throw error;
+    // go to success page
+    window.location.href = "/checkout/success.html";
+
+    return response;
+  } catch (error) {
+  console.log("FULL ERROR OBJECT:", error);
+  console.log("ERROR.MESSAGE:", error.message);
+
+  let message = "There was a problem processing your order.";
+
+  if (error.message) {
+    if (typeof error.message === "string") {
+      message = error.message;
+    } else if (typeof error.message === "object") {
+      message = Object.values(error.message)[0];
     }
-  },
+  }
+
+  alertMessage(message);
+}
+
+
+},
 };
 
 export default checkoutProcess;
