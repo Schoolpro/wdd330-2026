@@ -54,3 +54,32 @@ export async function checkout(orderData) {
     throw error;
   }
 }
+
+export async function loginRequest(creds) {
+  const url = "http://server-nodejs.cit.byui.edu:3000/login";
+
+  const options = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(creds),
+  };
+
+  const response = await fetch(url, options);
+  return convertToJson(response);
+}
+
+export async function getOrders(token) {
+  const url = "http://server-nodejs.cit.byui.edu:3000/orders";
+
+  const options = {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
+
+  const response = await fetch(url, options);
+  return convertToJson(response);
+}

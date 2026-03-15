@@ -302,3 +302,39 @@ form .required {
     margin: 0 auto;
   }
 }
+
+/* Order Card */
+
+#orders {
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+#orders th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: #f7f7f7;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+
+#orders td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+#orders td:last-child,
+#orders th:last-child {
+  text-align: right;
+}
+
+#orders tbody tr:last-child td {
+  border-bottom: none;
+}
+

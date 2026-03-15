@@ -78,3 +78,18 @@ export async function loadHeaderFooter() {
   renderWithTemplate(headerHTML, headerEl);
   renderWithTemplate(footerHTML, footerEl);
 }
+
+export function alertMessage(message) {
+  const alert = document.createElement("div");
+  alert.classList.add("alert-message");
+  alert.textContent = message;
+
+  const main = document.querySelector("main");
+  if (main) {
+    main.prepend(alert);
+  }
+
+  setTimeout(() => {
+    alert.remove();
+  }, 5000);
+}
